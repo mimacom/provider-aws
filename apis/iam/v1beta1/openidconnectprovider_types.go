@@ -17,7 +17,7 @@ limitations under the License.
 package v1beta1
 
 import (
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	xpv1 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
@@ -81,8 +81,8 @@ type OpenIDConnectProviderParameters struct {
 
 // OpenIDConnectProviderSpec defines the desired state of OpenIDConnectProvider
 type OpenIDConnectProviderSpec struct {
-	xpv1.ResourceSpec `json:",inline"`
-	ForProvider       OpenIDConnectProviderParameters `json:"forProvider"`
+	xpv1.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                     OpenIDConnectProviderParameters `json:"forProvider"`
 }
 
 // OpenIDConnectProviderObservation defines the observed state of OpenIDConnectProvider
@@ -94,8 +94,8 @@ type OpenIDConnectProviderObservation struct {
 
 // OpenIDConnectProviderStatus defines the observed state of OpenIDConnectProvider.
 type OpenIDConnectProviderStatus struct {
-	xpv1.ResourceStatus `json:",inline"`
-	AtProvider          OpenIDConnectProviderObservation `json:"atProvider,omitempty"`
+	xpv1.ManagedResourceStatus `json:",inline"`
+	AtProvider                 OpenIDConnectProviderObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

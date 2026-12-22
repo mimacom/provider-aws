@@ -17,7 +17,7 @@ limitations under the License.
 package v1beta1
 
 import (
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	xpv1 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
@@ -186,8 +186,8 @@ type QueueParameters struct {
 
 // QueueSpec defines the desired state of a Queue.
 type QueueSpec struct {
-	xpv1.ResourceSpec `json:",inline"`
-	ForProvider       QueueParameters `json:"forProvider"`
+	xpv1.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                     QueueParameters `json:"forProvider"`
 }
 
 // QueueObservation is the representation of the current state that is observed
@@ -223,8 +223,8 @@ type QueueObservation struct {
 
 // QueueStatus represents the observed state of a Queue.
 type QueueStatus struct {
-	xpv1.ResourceStatus `json:",inline"`
-	AtProvider          QueueObservation `json:"atProvider,omitempty"`
+	xpv1.ManagedResourceStatus `json:",inline"`
+	AtProvider                 QueueObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

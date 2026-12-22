@@ -17,7 +17,7 @@ limitations under the License.
 package v1beta1
 
 import (
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	xpv1 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	extv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
@@ -45,8 +45,8 @@ type RolePolicyParameters struct {
 
 // An RolePolicySpec defines the desired state of an RolePolicy.
 type RolePolicySpec struct {
-	xpv1.ResourceSpec `json:",inline"`
-	ForProvider       RolePolicyParameters `json:"forProvider"`
+	xpv1.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                     RolePolicyParameters `json:"forProvider"`
 }
 
 // RolePolicyObservation keeps the state for the external resource
@@ -55,8 +55,8 @@ type RolePolicyObservation struct {
 
 // An RolePolicyStatus represents the observed state of an RolePolicy.
 type RolePolicyStatus struct {
-	xpv1.ResourceStatus `json:",inline"`
-	AtProvider          RolePolicyObservation `json:"atProvider,omitempty"`
+	xpv1.ManagedResourceStatus `json:",inline"`
+	AtProvider                 RolePolicyObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
