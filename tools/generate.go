@@ -24,9 +24,8 @@ package tools
 import (
 	_ "github.com/aws-controllers-k8s/code-generator/cmd/ack-generate" //nolint:typecheck
 	_ "github.com/crossplane/crossplane-tools/cmd/angryjet"            //nolint:typecheck
-	_ "github.com/jmattheis/goverter/cmd/goverter"                     //nolint:typecheck
-	_ "sigs.k8s.io/controller-tools/cmd/controller-gen"                //nolint:typecheck
-
 	// Workaround to vendor mockgen (https://github.com/golang/mock/issues/415#issuecomment-602547154)
-	_ "github.com/golang/mock/mockgen" //nolint:typecheck
+	_ "github.com/golang/mock/mockgen"                  //nolint:typecheck
+	_ "github.com/jmattheis/goverter/cmd/goverter"      //nolint:typecheck
+	_ "sigs.k8s.io/controller-tools/cmd/controller-gen" //nolint:typecheck
 )

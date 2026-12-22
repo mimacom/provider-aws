@@ -169,11 +169,19 @@ services: $(ACK_GENERATE) $(GOIMPORTS)
 #     /v2 module path. Idempotent: paths already at .../crossplane-runtime/v2/...
 #     don't match (v2 sits between runtime/ and apis|pkg), so re-running never
 #     produces /v2/v2/.
+#     Since crossplane-runtime v2.3 the common APIs live in the crossplane apis
+#     module (core/v2), and ResourceSpec/ResourceStatus are now
+#     ClusterManagedResourceSpec/ManagedResourceStatus. Rewrite those too, or
+#     regenerating reverts the v2.3 bump (crossplane-runtime#936: namespaced
+#     ProviderConfig usage accounting). Also idempotent.
 #  2. For apis-only services, drop the regenerated controllers so the tree stays
 #     consistent with what we ship (see APIS_ONLY_SERVICES above).
 services.postprocess:
 	@find ./apis/$(SVC) ./pkg/controller/$(SVC) -type f -name '*.go' 2>/dev/null | \
-		xargs -r perl -pi -e 's,github\.com/crossplane/crossplane-runtime/(apis|pkg),github.com/crossplane/crossplane-runtime/v2/$$1,g'
+		xargs -r perl -pi -e 's,github\.com/crossplane/crossplane-runtime/(apis|pkg),github.com/crossplane/crossplane-runtime/v2/$$1,g; \
+			s,^(\s*(?:import\s+)?)"github\.com/crossplane/crossplane-runtime/v2/apis/common/(v[12])",$$1$$2 "github.com/crossplane/crossplane/apis/v2/core/v2",; \
+			s,github\.com/crossplane/crossplane-runtime/v2/apis/common/v[12]",github.com/crossplane/crossplane/apis/v2/core/v2",g; \
+			s,\bxpv1\.ResourceSpec\b,xpv1.ClusterManagedResourceSpec,g; s,\bxpv1\.ResourceStatus\b,xpv1.ManagedResourceStatus,g'
 	@if echo " $(APIS_ONLY_SERVICES) " | grep -q " $(SVC) "; then \
 		rm -rf ./pkg/controller/$(SVC); \
 	fi

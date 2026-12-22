@@ -17,7 +17,7 @@ limitations under the License.
 package v1beta1
 
 import (
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	xpv1 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
@@ -58,8 +58,8 @@ type GroupPolicyAttachmentParameters struct {
 // A GroupPolicyAttachmentSpec defines the desired state of a
 // GroupPolicyAttachment.
 type GroupPolicyAttachmentSpec struct {
-	xpv1.ResourceSpec `json:",inline"`
-	ForProvider       GroupPolicyAttachmentParameters `json:"forProvider"`
+	xpv1.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                     GroupPolicyAttachmentParameters `json:"forProvider"`
 }
 
 // GroupPolicyAttachmentObservation keeps the state for the external resource
@@ -72,8 +72,8 @@ type GroupPolicyAttachmentObservation struct {
 // A GroupPolicyAttachmentStatus represents the observed state of a
 // GroupPolicyAttachment.
 type GroupPolicyAttachmentStatus struct {
-	xpv1.ResourceStatus `json:",inline"`
-	AtProvider          GroupPolicyAttachmentObservation `json:"atProvider,omitempty"`
+	xpv1.ManagedResourceStatus `json:",inline"`
+	AtProvider                 GroupPolicyAttachmentObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

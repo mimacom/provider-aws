@@ -25,11 +25,11 @@ import (
 	awss3 "github.com/aws/aws-sdk-go-v2/service/s3"
 	awss3types "github.com/aws/aws-sdk-go-v2/service/s3/types"
 	"github.com/aws/smithy-go"
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/logging"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/reconciler/managed"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/test"
+	xpv1 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	"github.com/google/go-cmp/cmp"
 	"github.com/pkg/errors"
 	k8serrors "k8s.io/apimachinery/pkg/util/errors"
@@ -116,7 +116,7 @@ func TestObserve(t *testing.T) {
 					ResourceExists:   true,
 					ResourceUpToDate: true,
 					ConnectionDetails: map[string][]byte{
-						xpv1.ResourceCredentialsSecretEndpointKey:  []byte(s3Testing.BucketName),
+						"endpoint": []byte(s3Testing.BucketName),
 						v1beta1.ResourceCredentialsSecretRegionKey: []byte(s3Testing.Region),
 					},
 				},
@@ -173,7 +173,7 @@ func TestObserve(t *testing.T) {
 					ResourceExists:   true,
 					ResourceUpToDate: true,
 					ConnectionDetails: map[string][]byte{
-						xpv1.ResourceCredentialsSecretEndpointKey:  []byte(s3Testing.BucketName),
+						"endpoint": []byte(s3Testing.BucketName),
 						v1beta1.ResourceCredentialsSecretRegionKey: []byte(s3Testing.Region),
 					},
 					ResourceLateInitialized: true,
@@ -200,7 +200,7 @@ func TestObserve(t *testing.T) {
 					ResourceExists:   true,
 					ResourceUpToDate: true,
 					ConnectionDetails: map[string][]byte{
-						xpv1.ResourceCredentialsSecretEndpointKey:  []byte(s3Testing.BucketName),
+						"endpoint": []byte(s3Testing.BucketName),
 						v1beta1.ResourceCredentialsSecretRegionKey: []byte(s3Testing.Region),
 					},
 					ResourceLateInitialized: false,

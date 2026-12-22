@@ -17,7 +17,7 @@ limitations under the License.
 package v1beta1
 
 import (
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	xpv1 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
@@ -59,8 +59,8 @@ type GroupUserMembershipParameters struct {
 // A GroupUserMembershipSpec defines the desired state of an
 // GroupUserMembership.
 type GroupUserMembershipSpec struct {
-	xpv1.ResourceSpec `json:",inline"`
-	ForProvider       GroupUserMembershipParameters `json:"forProvider"`
+	xpv1.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                     GroupUserMembershipParameters `json:"forProvider"`
 }
 
 // GroupUserMembershipObservation keeps the state for the external resource
@@ -72,8 +72,8 @@ type GroupUserMembershipObservation struct {
 
 // A GroupUserMembershipStatus represents the observed state of a GroupUserMembership.
 type GroupUserMembershipStatus struct {
-	xpv1.ResourceStatus `json:",inline"`
-	AtProvider          GroupUserMembershipObservation `json:"atProvider,omitempty"`
+	xpv1.ManagedResourceStatus `json:",inline"`
+	AtProvider                 GroupUserMembershipObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -19,7 +19,7 @@ limitations under the License.
 package v1alpha1
 
 import (
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	xpv1 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 )
@@ -53,7 +53,7 @@ type InstanceProfileParameters struct {
 
 // InstanceProfileSpec defines the desired state of InstanceProfile
 type InstanceProfileSpec struct {
-	xpv1.ResourceSpec `json:",inline"`
+	xpv1.ClusterManagedResourceSpec `json:",inline"`
 	ForProvider       InstanceProfileParameters `json:"forProvider"`
 }
 
@@ -80,7 +80,7 @@ type InstanceProfileObservation struct {
 
 // InstanceProfileStatus defines the observed state of InstanceProfile.
 type InstanceProfileStatus struct {
-	xpv1.ResourceStatus `json:",inline"`
+	xpv1.ManagedResourceStatus `json:",inline"`
 	AtProvider          InstanceProfileObservation `json:"atProvider,omitempty"`
 }
 
